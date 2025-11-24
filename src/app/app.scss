@@ -1,0 +1,112 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 50vh;
+  width: 100%;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.app-header p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 1.1rem;
+}
+
+/* Fixed Height Map Container */
+.map-fixed-container {
+  height: 600px; /* Fixed height */
+  width: 100%;
+  position: relative;
+  flex-shrink: 0; /* Prevent shrinking */
+}
+
+.app-content {
+  flex: 1;
+  padding: 30px;
+  background: #f8f9fa;
+  overflow-y: auto;
+}
+
+.content-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.content-section h2 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.content-section p {
+  color: #666;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-header {
+    padding: 15px;
+  }
+
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .app-header p {
+    font-size: 1rem;
+  }
+
+  .map-fixed-container {
+    height: 400px; /* Smaller fixed height for mobile */
+  }
+
+  .app-content {
+    padding: 20px;
+  }
+
+  .content-section {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-fixed-container {
+    height: 300px; /* Even smaller for very small screens */
+  }
+}
+
+.app-container {
+  height: 100vh;
+  width: 100%;
+}
+
+// .map-fixed-container {
+//   height: 100vh; /* Full viewport height */
+//   width: 100%;
+//   position: relative;
+// }
+
+/* Alternative: Fixed pixel height */
+.map-fixed-container {
+  height: 600px;
+  width: 100%;
+  position: relative;
+}

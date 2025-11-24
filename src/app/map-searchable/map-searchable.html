@@ -1,0 +1,40 @@
+<div class="map-container">
+  <!-- Search Box -->
+  <div class="search-container">
+    <div class="search-box">
+      <div class="search-input-wrapper">
+        <input 
+          type="text" 
+          [(ngModel)]="searchQuery" 
+          (input)="onSearchInput()"
+          (blur)="onSearchBlur()"
+          placeholder="Search countries, cities, states, or branches..."
+          class="search-input"
+        />
+        <button *ngIf="searchQuery" (click)="clearSearch()" class="clear-btn">
+          ×
+        </button>
+      </div>
+      
+      <!-- Search Results Dropdown -->
+      <div *ngIf="showResults && searchResults.length > 0" class="search-results">
+        <div 
+          *ngFor="let location of searchResults" 
+          (mousedown)="onSearchResultClick(location)"
+          class="search-result-item"
+        >
+          <div class="result-main">
+            <strong>{{ location.name }}</strong>
+            <span class="result-type {{ location.type }}">{{ location.type }}</span>
+          </div>
+          <div class="result-details">
+            {{ location.country }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div id="map" class="map"></div>
+</div>
